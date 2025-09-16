@@ -1,0 +1,10 @@
+<ul>
+    {% for period in payment_periods %}
+        <li>
+            <input type="checkbox" name="payment_period" value="{{ period.id }}">
+            {{ period.name }} - {{ period.amount }} FCFA
+        </li>
+    {% empty %}
+        <li>Aucune option de paiement disponible</li>
+    {% endfor %}
+</ul>

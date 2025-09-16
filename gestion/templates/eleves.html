@@ -1,0 +1,393 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NES-J</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style_inscription.css' %}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">NES<span>-J</span></div>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span></span><a href="{% url 'dashboard' %}">Tableau de bord</a></span> 
+            </div>
+            <div class="nav-item active" data-section="students">
+                <i class="fas fa-user-graduate"></i>
+                <span></span><a href="{% url 'eleves' %}">Élèves</a></span>
+            </div>
+            <div class="nav-item" data-section="registrations">
+                <i class="fas fa-file-signature"></i>
+                <span></span><a href="{% url 'inscription' %}">Inscriptions</a></span>
+            </div>
+            <div class="nav-item" data-section="encaissement">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'encaissement' %}">Encaissement</a></span>
+            </div>
+            <div class="nav-item" data-section="teachers">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Enseignants</span>
+            </div>
+            <div class="nav-item" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span><a href="{% url 'gestion_classes' %}">Gestion de Classes</a></span>
+            </div>
+            <div class="nav-item" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span><a href="{% url 'notes' %}">Notes</a></span>
+            </div>
+            <div class="nav-item" data-section="payments">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'suivi_paiements' %}">Suivi des pensions</a></span>
+            </div>
+            <div class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </div>
+            <div class="nav-item" data-section="payments">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'parametres' %}">Paramètres</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher...">
+            </div>
+            <div class="user-info">
+                <div>
+                    <strong>Admin</strong>
+                    <p style="font-size: 0.9rem; color: #666;">Administrateur</p>
+                </div>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+
+            <!-- Section Élèves -->
+       
+                <h1 class="dashboard-title"><i class="fas fa-user-graduate"></i> Gestion des Élèves</h1>
+                
+                <div class="content-box">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-list"></i> Liste des élèves</h2>
+                        <button class="btn btn-primary" onclick="window.location.href='{% url 'inscription' %}'">
+                            <i class="fas fa-plus"></i> Ajouter un élève
+                        </button>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="search-student">Rechercher un élève</label>
+                            <input type="text" class="form-control" id="search-student" placeholder="Nom, prénom ou matricule...">
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-class">Filtrer par classe</label>
+                            <select class="form-control" id="filter-class">
+                                <option value="all">Toutes les classes</option>
+                                {% for classroom in classrooms %}
+                                <option value="{{ classroom.id }}">{{ classroom.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="loading-indicator" id="loading-students" style="display: none; text-align: center; padding: 20px;">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement des élèves...
+                    </div>
+                    
+                    <div class="no-results" id="no-results" style="display: none; text-align: center; padding: 20px; color: #666;">
+                        <i class="fas fa-search"></i> Aucun élève trouvé
+                    </div>
+                    
+                    <table id="students-table">
+                        <thead>
+                            <tr>
+                                <th>Matricule</th>
+                                <th>Nom & Prénom</th>
+                                <th>Classe</th>
+                                <th>Date de naissance</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <!-- Les élèves seront chargés dynamiquement ici -->
+                        </tbody>
+                    </table>
+                    
+                    
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination" style="margin-top: 20px; display: none;">
+                        <button id="prev-page" class="btn btn-outline"><i class="fas fa-chevron-left"></i> Précédent</button>
+                        <span id="page-info" style="margin: 0 15px;"></span>
+                        <button id="next-page" class="btn btn-outline">Suivant <i class="fas fa-chevron-right"></i></button>
+                    </div>
+
+                    <!-- Indicateurs -->
+                    <div class="loading-indicator" id="loading-students" style="display: none; text-align: center; padding: 20px;">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement des élèves...
+                    </div>
+
+                    <div class="no-results" id="no-results" style="display: none; text-align: center; padding: 20px; color: #666;">
+                        <i class="fas fa-search"></i> Aucun élève trouvé
+                    </div>
+                </div>
+            
+    </div>
+
+
+    <script>
+       document.addEventListener('DOMContentLoaded', function() {
+    // Configuration
+    const studentsPerPage = 10;
+    let currentPage = 1;
+    let totalStudents = 0;
+    let totalPages = 1;
+    let currentFilters = {
+        search: '',
+        classId: 'all'
+    };
+    
+    // Éléments DOM
+    const searchInput = document.getElementById('search-student');
+    const classFilter = document.getElementById('filter-class');
+    const studentsTableBody = document.getElementById('students-table-body');
+    const loadingIndicator = document.getElementById('loading-students');
+    const noResults = document.getElementById('no-results');
+    const pagination = document.getElementById('pagination');
+    const prevPageBtn = document.getElementById('prev-page');
+    const nextPageBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+    
+    // Charger les élèves
+    function loadStudents() {
+        loadingIndicator.style.display = 'block';
+        noResults.style.display = 'none';
+        studentsTableBody.innerHTML = '';
+        
+        // Construire l'URL avec les paramètres de filtrage
+        const params = new URLSearchParams({
+            page: currentPage,
+            per_page: studentsPerPage,
+            search: currentFilters.search,
+            class_id: currentFilters.classId
+        });
+        
+        fetch(`/gestion/api/students/?${params}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erreur réseau');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (!data.success) {
+                    throw new Error(data.error || 'Erreur inconnue');
+                }
+                
+                totalStudents = data.total;
+                totalPages = data.num_pages;
+                renderStudents(data.students);
+                updatePagination();
+                loadingIndicator.style.display = 'none';
+                
+                if (data.students.length === 0) {
+                    noResults.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Erreur lors du chargement des élèves:', error);
+                loadingIndicator.style.display = 'none';
+                studentsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #dc3545;">
+                            <i class="fas fa-exclamation-circle"></i> ${error.message || 'Erreur lors du chargement des données'}
+                        </td>
+                    </tr>
+                `;
+            });
+    }
+    
+    // Afficher les élèves dans le tableau
+    function renderStudents(students) {
+        studentsTableBody.innerHTML = '';
+        
+        students.forEach(student => {
+            const row = document.createElement('tr');
+            
+            // Formater la date de naissance
+            let birthDate = '';
+            if (student.date_of_birth) {
+                const dateObj = new Date(student.date_of_birth);
+                birthDate = dateObj.toLocaleDateString('fr-FR');
+            }
+            
+            // Gérer la salle de classe
+            const classroomName = student.classroom?.name || 'Non assigné';
+            
+            row.innerHTML = `
+                <td>${student.id}</td>
+                <td>${student.first_name} ${student.last_name}</td>
+                <td>${classroomName}</td>
+                <td>${birthDate}</td>
+                <td>${student.guardian_phone}</td>
+                <td>
+                    <button class="action-btn view-student" data-id="${student.id}">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="action-btn edit-student" data-id="${student.id}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="action-btn delete-student" data-id="${student.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            studentsTableBody.appendChild(row);
+        });
+        
+        // Ajouter les gestionnaires d'événements pour les boutons d'action
+        document.querySelectorAll('.view-student').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const studentId = this.getAttribute('data-id');
+                viewStudentDetails(studentId);
+            });
+        });
+        
+        document.querySelectorAll('.edit-student').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const studentId = this.getAttribute('data-id');
+                editStudent(studentId);
+            });
+        });
+        
+        document.querySelectorAll('.delete-student').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const studentId = this.getAttribute('data-id');
+                confirmDeleteStudent(studentId);
+            });
+        });
+    }
+    
+    // Mise à jour de la pagination
+    function updatePagination() {
+        if (totalStudents <= studentsPerPage) {
+            pagination.style.display = 'none';
+            return;
+        }
+        
+        pagination.style.display = 'flex';
+        pageInfo.textContent = `Page ${currentPage} sur ${totalPages}`;
+        
+        prevPageBtn.disabled = currentPage === 1;
+        nextPageBtn.disabled = currentPage === totalPages;
+    }
+    
+    // Gestionnaires d'événements
+    searchInput.addEventListener('input', function() {
+        currentFilters.search = this.value;
+        currentPage = 1;
+        debounceLoadStudents();
+    });
+    
+    classFilter.addEventListener('change', function() {
+        currentFilters.classId = this.value;
+        currentPage = 1;
+        loadStudents();
+    });
+    
+    prevPageBtn.addEventListener('click', function() {
+        if (currentPage > 1) {
+            currentPage--;
+            loadStudents();
+        }
+    });
+    
+    nextPageBtn.addEventListener('click', function() {
+        if (currentPage < totalPages) {
+            currentPage++;
+            loadStudents();
+        }
+    });
+    
+    // Fonction debounce pour limiter les requêtes pendant la saisie
+    let debounceTimer;
+    function debounceLoadStudents() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(loadStudents, 500);
+    }
+    
+    // Fonctions pour les actions sur les élèves
+    function viewStudentDetails(studentId) {
+        window.location.href = `/gestion/student-details-scolaire/${studentId}/`;
+    }
+    
+    function editStudent(studentId) {
+        window.location.href = `/gestion/edit-student/${studentId}/`;
+    }
+    
+    function confirmDeleteStudent(studentId) {
+        if (confirm("Êtes-vous sûr de vouloir supprimer cet élève ? Cette action est irréversible.")) {
+            fetch(`/gestion/delete-student/${studentId}/`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erreur réseau');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert(`Succès: ${data.message}`);
+                    loadStudents();
+                } else {
+                    alert(`Erreur: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                alert(`Erreur: ${error.message}`);
+            });
+        }
+    }
+    
+    // Fonction utilitaire pour récupérer les cookies
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    // Charger les élèves au démarrage
+    loadStudents();
+});
+    </script>

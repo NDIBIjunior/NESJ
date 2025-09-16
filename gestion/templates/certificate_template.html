@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificat de Scolarité</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            color: #000;
+            line-height: 1.4;
+            width: 21cm;
+            height: 29.7cm;
+        }
+        .certificate-container {
+            width: 21cm;
+            height: 29.7cm;
+            margin: 0;
+            padding: 1.5cm;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 0.8cm;
+            position: relative;
+        }
+        .header::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #2c3e50;
+            margin-top: 0.3cm;
+        }
+        .school-name {
+            font-size: 18pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #2c3e50;
+            margin-bottom: 0.2cm;
+        }
+        .school-address {
+            font-size: 11pt;
+            margin-bottom: 0.1cm;
+        }
+        .school-contacts {
+            font-size: 10pt;
+        }
+        .certificate-title {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0.5cm 0;
+            text-decoration: underline;
+        }
+        .content {
+            font-size: 12pt;
+            text-align: justify;
+            flex: 1;
+        }
+        .student-info {
+            margin: 0.5cm 0;
+            padding-left: 0.5cm;
+        }
+        .info-item {
+            margin-bottom: 0.3cm;
+        }
+        .info-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 3cm;
+        }
+        .signature-area {
+            margin-top: 1cm;
+            text-align: right;
+        }
+        .signature-line {
+            display: inline-block;
+            width: 6cm;
+            border-top: 1px solid #000;
+            margin-top: 1.5cm;
+        }
+        .signature-text {
+            font-style: italic;
+            font-size: 10pt;
+        }
+        .date-place {
+            margin-top: 1cm;
+            text-align: right;
+            font-size: 11pt;
+        }
+        .footer {
+            margin-top: 0.8cm;
+            font-size: 9pt;
+            text-align: center;
+            border-top: 1px solid #ccc;
+            padding-top: 0.3cm;
+            color: #666;
+        }
+        .watermark {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 60pt;
+            transform: rotate(-45deg);
+            top: 40%;
+            left: 15%;
+            color: #2c3e50;
+            font-weight: bold;
+            z-index: -1;
+        }
+        .official-stamp {
+            position: absolute;
+            right: 1.5cm;
+            bottom: 3.5cm;
+            width: 3cm;
+            height: 3cm;
+            border: 2px solid red;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: red;
+            transform: rotate(-15deg);
+            opacity: 0.8;
+            font-size: 10pt;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="certificate-container">
+        <div class="watermark">NES-J</div>
+        
+        <div class="header">
+            <div class="school-name">Établissement Scolaire NES-J</div>
+            <div class="school-address">123 Avenue de l'Éducation, Ville</div>
+            <div class="school-contacts">
+                Téléphone: +XXX XX XX XX XX | Email: contact@nesj.edu
+            </div>
+        </div>
+        
+        <div class="certificate-title">attestation de scolarité</div>
+        
+        <div class="content">
+            <p>Le Directeur de l'Établissement Scolaire NES-J atteste que :</p>
+            
+            <div class="student-info">
+                <div class="info-item">
+                    <span class="info-label">L'Élève :</span>
+                    <span>Lemoine Noah</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Matricule :</span>
+                    <span>15</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Né(e) le :</span>
+                    <span>30/05/2020</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Fils/Fille de :</span>
+                    <span>David Lemoine et Laura Lemoine</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Classe :</span>
+                    <span>SIL</span>
+                </div>
+            </div>
+            
+            <p>Est régulièrement inscrit(e) dans notre établissement pour l'année scolaire 2023/2024.</p>
+            
+            <p>Cette attestation est délivrée à l'intéressé(e) pour servir et valoir ce que de droit.</p>
+        </div>
+        
+        <div class="date-place">
+            Fait à [Ville], le 28/08/2025
+        </div>
+        
+        <div class="signature-area">
+            <div class="signature-line"></div>
+            <div class="signature-text">Le Directeur</div>
+        </div>
+        
+        <div class="official-stamp">
+            CACHET<br>OFFICIEL
+        </div>
+        
+        <div class="footer">
+            Établissement Scolaire NES-J - Reconnu par l'État - N°XXXXX<br>
+            Il appartient à l'élève d'en faire des photocopies certifiées conformes.
+        </div>
+    </div>
+</body>
+</html>

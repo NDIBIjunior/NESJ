@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Notes - NES-J</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/notes.css' %}">
+</head>
+<body>
+    <!-- Sidebar (identique à vos autres pages) -->
+    <div class="sidebar">
+        <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">NES<span>-J</span></div>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span></span><a href="{% url 'dashboard' %}">Tableau de bord</a></span> 
+            </div>
+            <div class="nav-item" data-section="students">
+                <i class="fas fa-user-graduate"></i>
+                <span></span><a href="{% url 'eleves' %}">Élèves</a></span>
+            </div>
+            <div class="nav-item" data-section="registrations">
+                <i class="fas fa-file-signature"></i>
+                <span></span><a href="{% url 'inscription' %}">Inscriptions</a></span>
+            </div>
+            <div class="nav-item" data-section="encaissement">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'encaissement' %}">Encaissement</a></span>
+            </div>
+            <div class="nav-item" data-section="teachers">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Enseignants</span>
+            </div>
+            <div class="nav-item" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span><a href="{% url 'gestion_classes' %}">Gestion de Classes</a></span>
+            </div>
+            <div class="nav-item active" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span><a href="{% url 'notes' %}">Notes</a></span>
+            </div>
+            <div class="nav-item" data-section="payments">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'suivi_paiements' %}">Suivi des pensions</a></span>
+            </div>
+            <div class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </div>
+            <div class="nav-item" data-section="payments">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'suivi_paiements' %}">Paramètres</a></span>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="dashboard">
+            <div id="grades-section" class="content-section active">
+                <h1 class="dashboard-title"><i class="fas fa-book"></i> Gestion des Notes et Bulletins</h1>
+                
+                <!-- Filtres -->
+                <div class="content-box">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-filter"></i> Filtres</h2>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="filter-class">Classe</label>
+                            <select class="form-control" id="filter-class">
+                                <option value="">Sélectionnez une classe</option>
+                                {% for classroom in classrooms %}
+                                <option value="{{ classroom.id }}">{{ classroom.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="filter-period">Période</label>
+                            <select class="form-control" id="filter-period">
+                                <option value="">Sélectionnez une période</option>
+                                {% for period in periods %}
+                                <option value="{{ period.id }}">{{ period.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="filter-subject">Matière</label>
+                            <select class="form-control" id="filter-subject" disabled>
+                                <option value="">Sélectionnez d'abord une classe</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label style="opacity: 0;">Action</label>
+                            <button class="btn btn-primary" id="load-grades-btn" disabled>
+                                <i class="fas fa-search"></i> Charger les élèves
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulaire de saisie des notes -->
+                <div class="content-box" id="grades-form-container" style="display: none;">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-edit"></i> Saisie des notes</h2>
+                        <div>
+                            <button class="btn btn-outline" id="save-grades-btn">
+                                <i class="fas fa-save"></i> Enregistrer
+                            </button>
+                            <button class="btn btn-primary" id="generate-reports-btn">
+                                <i class="fas fa-file-pdf"></i> Générer les bulletins
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grades-table-container">
+                        <table class="grades-table">
+                            <thead>
+                                <tr>
+                                    <th>Élève</th>
+                                    <th width="120">Note (/20)</th>
+                                    <th>Commentaire</th>
+                                    <th width="100">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grades-table-body">
+                                <!-- Les notes seront chargées ici dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Visualisation des bulletins -->
+                <div class="content-box" id="report-cards-container" style="display: none;">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-file-alt"></i> Bulletins</h2>
+                        <button class="btn btn-outline" id="print-all-reports">
+                            <i class="fas fa-print"></i> Imprimer tous les bulletins
+                        </button>
+                    </div>
+                    
+                    <div class="students-list">
+                        <!-- La liste des élèves avec leurs bulletins sera chargée ici -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour visualiser un bulletin -->
+    <div class="modal" id="report-card-modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Bulletin Scolaire</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="report-card-content">
+                <!-- Le contenu du bulletin sera chargé ici -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="print-report-btn">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+                <button class="btn btn-primary" data-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{% static 'js/notes.js' %}"></script>
+</body>
+</html>

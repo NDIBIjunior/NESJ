@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NES-J</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">NES<span>-J</span></div>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+            </div>
+            <div class="nav-item" data-section="students">
+                <i class="fas fa-user-graduate"></i>
+                <span>Élèves</span>
+            </div>
+            <div class="nav-item" data-section="registrations">
+                <i class="fas fa-file-signature"></i>
+                <span>Inscriptions</span>
+            </div>
+            <div class="nav-item" data-section="encaissement">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Encaissement</span>
+            </div>
+            <div class="nav-item" data-section="teachers">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Enseignants</span>
+            </div>
+            <div class="nav-item" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span>Gestion de Classes</span>
+            </div>
+            <div class="nav-item" data-section="grades">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Notes</span>
+            </div>
+            <div class="nav-item" data-section="payments">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Pensions</span>
+            </div>
+            <div class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </div>
+            <div class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher...">
+            </div>
+            <div class="user-info">
+                <div>
+                    <strong>Admin</strong>
+                    <p style="font-size: 0.9rem; color: #666;">Administrateur</p>
+                </div>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+
+
+    {% block content %}
+
+    {% endblock %}
+</div>
+    
+</div>
+</div>
+
+<script>
+    
+</script>

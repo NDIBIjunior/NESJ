@@ -1,0 +1,1464 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NES-J</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">NES<span>-J</span></div>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+            </div>
+            <div class="nav-item" data-section="students">
+                <i class="fas fa-user-graduate"></i>
+                <span>Élèves</span>
+            </div>
+            <div class="nav-item" data-section="registrations">
+                <i class="fas fa-file-signature"></i>
+                <span></span><a href="{% url 'inscription' %}">Inscriptions</a></span>
+            </div>
+            <div class="nav-item" data-section="encaissement">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'encaissement' %}">Encaissement</a></span>
+            </div>
+            <div class="nav-item" data-section="teachers">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Enseignants</span>
+            </div>
+            <div class="nav-item" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span>Gestion de Classes</span>
+            </div>
+            <div class="nav-item" data-section="grades">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Notes</span>
+            </div>
+            <div class="nav-item" data-section="payments">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Pensions</span>
+            </div>
+            <div class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </div>
+            <div class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher...">
+            </div>
+            <div class="user-info">
+                <div>
+                    <strong>Admin</strong>
+                    <p style="font-size: 0.9rem; color: #666;">Administrateur</p>
+                </div>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <!-- Section Tableau de bord -->
+            <div id="dashboard-section" class="content-section active">
+                <h1 class="dashboard-title"><i class="fas fa-tachometer-alt"></i> Tableau de bord</h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>328</h3>
+                        <p>Élèves inscrits</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>24</h3>
+                        <p>Enseignants</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <h3>18</h3>
+                        <p>Matières</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3>97%</h3>
+                        <p>Taux de paiement</p>
+                    </div>
+                </div>
+
+                <!-- Recent Students -->
+                <div class="content-box">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-user-graduate"></i> Dernières inscriptions</h2>
+                        <button class="btn btn-primary nav-item" data-section="registrations"><i class="fas fa-plus"></i> Nouvelle inscription</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Élève</th>
+                                <th>Classe</th>
+                                <th>Date d'inscription</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Martin Dubois</td>
+                                <td>Terminale A</td>
+                                <td>12/09/2023</td>
+                                <td><span class="status paid">Payé</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-print"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sophie Lambert</td>
+                                <td>Première C</td>
+                                <td>10/09/2023</td>
+                                <td><span class="status paid">Payé</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-print"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Thomas Moreau</td>
+                                <td>Seconde B</td>
+                                <td>09/09/2023</td>
+                                <td><span class="status pending">En attente</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn"><i class="fas fa-print"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Élèves -->
+            <div id="students-section" class="content-section">
+                <h1 class="dashboard-title"><i class="fas fa-user-graduate"></i> Gestion des Élèves</h1>
+                
+                <div class="content-box">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-list"></i> Liste des élèves</h2>
+                        <button class="btn btn-primary nav-item" data-section="registrations"><i class="fas fa-plus"></i> Ajouter un élève</button>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="search-student">Rechercher un élève</label>
+                            <input type="text" class="form-control" id="search-student" placeholder="Nom, prénom ou matricule...">
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-class">Filtrer par classe</label>
+                            <select class="form-control" id="filter-class">
+                                <option value="all">Toutes les classes</option>
+                                {% for classroom in classrooms %}
+                                <option value="{{ classroom.id }}">{{ classroom.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="loading-indicator" id="loading-students" style="display: none; text-align: center; padding: 20px;">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement des élèves...
+                    </div>
+                    
+                    <div class="no-results" id="no-results" style="display: none; text-align: center; padding: 20px; color: #666;">
+                        <i class="fas fa-search"></i> Aucun élève trouvé
+                    </div>
+                    
+                    <table id="students-table">
+                        <thead>
+                            <tr>
+                                <th>Matricule</th>
+                                <th>Nom & Prénom</th>
+                                <th>Classe</th>
+                                <th>Date de naissance</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <!-- Les élèves seront chargés dynamiquement ici -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="pagination" id="pagination" style="margin-top: 20px; display: none;">
+                        <button id="prev-page" class="btn btn-outline"><i class="fas fa-chevron-left"></i> Précédent</button>
+                        <span id="page-info" style="margin: 0 15px;"></span>
+                        <button id="next-page" class="btn btn-outline">Suivant <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+              <!-- Section Inscriptions -->
+            <div id="registrations-section" class="content-section">
+                <h1 class="dashboard-title"><i class="fas fa-file-signature"></i> Formulaire d'Inscription</h1>
+                
+                <div class="content-box">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-user-plus"></i> Nouvelle inscription</h2>
+                        <div>
+                            <button class="btn btn-outline"><i class="fas fa-sync-alt"></i> Réinitialiser</button>
+                            <button class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+                        </div>
+                    </div>
+                    <form action="{% url 'student_register' %}" method="POST">
+                        {% csrf_token %}
+                    <div class="form-container">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lastname">Nom de famille <span class="required">*</span></label>
+                                <input name="firstname" type="text" class="form-control" id="lastname" placeholder="Entrez le nom de famille" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="firstname">Prénom(s) <span class="required">*</span></label>
+                                <input name="lastname" type="text" class="form-control" id="firstname" placeholder="Entrez le(s) prénom(s)" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="birthdate">Date de naissance <span class="required">*</span></label>
+                                <input name="date" type="date" class="form-control" id="birthdate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Sexe <span class="required">*</span></label>
+                                <select name="sexe" class="form-control" id="gender" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="male">Masculin</option>
+                                    <option value="female">Féminin</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="birthplace">Lieu de naissance</label>
+                                <input name="place_of_birth" type="text" class="form-control" id="birthplace" placeholder="Ville, Pays">
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality">Nationalité</label>
+                                <input name="nationality" type="text" class="form-control" id="nationality" placeholder="Nationalité">
+                            </div>
+                        </div>
+                        
+                        <h3 class="form-section-title"><i class="fas fa-users"></i> Informations des parents</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="father_name">Nom du père <span class="required">*</span></label>
+                                <input name="father_name" type="text" class="form-control" id="father_name" placeholder="Nom complet" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mother_name">Nom de la mère<span class="required">*</span></label>
+                                <input name="mother_name" type="text" class="form-control" id="mother_name" placeholder="Nom complet" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="address">Adresse <span class="required">*</span></label>
+                                <textarea name="adress" class="form-control" id="address" rows="2" placeholder="Adresse complète" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guardian_phone">Téléphone du tuteur <span class="required">*</span></label>
+                                <input name="guardian_phone" type="tel" class="form-control" id="guardian_phone" placeholder="Numéro de téléphone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guardian_profession">Profession</label>
+                                <input name="guardian_profession" type="text" class="form-control" id="guardian_profession" placeholder="Profession du tuteur">
+                            </div>
+                        </div>
+                        
+                        <h3 class="form-section-title"><i class="fas fa-graduation-cap"></i> Informations scolaires</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="class">Classe d'inscription <span class="required">*</span></label>
+                                <select name="class_id" class="form-control" id="class" required>
+                                    <option value="">Sélectionnez une classe</option>
+                                    {% for classroom in classrooms %}
+                                        <option value="{{classroom.id}}"> {{classroom.name}} </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="previous_school">Ancien élève</label>
+                                <input name="prave_school" type="checkbox" class="form-control" id="previous_school" placeholder="Nom de l'établissement">
+                            </div>
+                            <div class="form-group">
+                                <label for="previous_school">Nouvel élève</label>
+                                <input name="prave_school" type="checkbox" class="form-control" id="previous_school" placeholder="Nom de l'établissement">
+                            </div>
+                            <div class="form-group">
+                                <label for="previous_school">Redoublant</label>
+                                <input name="prave_school" type="checkbox" class="form-control" id="previous_school" placeholder="Nom de l'établissement">
+                            </div>
+                            <div class="form-group">
+                                <label for="previous_school">Non redoublant</label>
+                                <input name="prave_school" type="checkbox" class="form-control" id="previous_school" placeholder="Nom de l'établissement">
+                            </div>
+                        </div>
+
+                
+                        <h3 class="form-section-title"><i class="fas fa-file-medical"></i> Informations médicales</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="medical_conditions">Conditions médicales</label>
+                                <textarea class="form-control" id="medical_conditions" rows="2" placeholder="Problèmes de santé connus"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <div style="text-align: right; margin-top: 20px;">
+                                <button class="btn btn-outline" type="reset"><i class="fas fa-times"></i> Annuler</button>
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Enregistrer l'inscription</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                </div>
+            </div>
+
+      <!-- Section encaissements -->
+
+            
+            <div id="encaissement-section" class="payment-options content-section">
+                <h3 class="form-section-title"><i class="fas fa-file-invoice-dollar"></i> Frais scolaires</h3>
+                <!-- Option 1: Paiement complet de l'inscription (toujours sélectionné) -->
+                <div class="payment-option selected" id="inscription">
+                    <input type="checkbox" name="payment_options" value="inscription" checked style="display: none;">
+                    <div class="selected-badge">✓</div>
+                    <h4><i class="fas fa-file-invoice"></i> Inscription</h4>
+                    <div class="payment-amount">10,000 FCFA</div>
+                    <div class="payment-description">
+                        Paiement obligatoire des frais d'inscription
+                    </div>
+                </div>
+                
+                <!-- Option 2: Paiement des tranches -->
+                <div class="payment-option" id="tranches" onclick="toggleOption('tranches')">
+                    <input type="checkbox" name="payment_options" value="tranches">
+                    <div class="selected-badge" style="display: none;">✓</div>
+                    <h4><i class="fas fa-calendar-alt"></i> Tranches</h4>
+                    <div class="payment-amount">150,000 FCFA</div>
+                    <div class="payment-description">
+                        Paiement en 3 tranches
+                    </div>
+                    
+                    <div class="tranches-container" id="tranchesContainer" style="display: none; margin-top: 15px;">
+                        <input type="hidden" name="selected_tranches" id="selected_tranches" value="">
+                        
+                        <div class="tranche-option" onclick="toggleTranche('tranche1')">
+                            <input type="checkbox" id="tranche1" name="tranches" value="tranche1">
+                            <div class="tranche-amount">50,000 FCFA</div>
+                            <div class="payment-description">Tranche 1</div>
+                        </div>
+                        <div class="tranche-option" onclick="toggleTranche('tranche2')">
+                            <input type="checkbox" id="tranche2" name="tranches" value="tranche2">
+                            <div class="tranche-amount">50,000 FCFA</div>
+                            <div class="payment-description">Tranche 2</div>
+                        </div>
+                        <div class="tranche-option" onclick="toggleTranche('tranche3')">
+                            <input type="checkbox" id="tranche3" name="tranches" value="tranche3">
+                            <div class="tranche-amount">50,000 FCFA</div>
+                            <div class="payment-description">Tranche 3</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Option 3: Avance -->
+                <div class="payment-option" id="avance" onclick="toggleOption('avance')">
+                    <input type="checkbox" name="payment_options" value="avance">
+                    <div class="selected-badge" style="display: none;">✓</div>
+                    <h4><i class="fas fa-hand-holding-usd"></i> Avance</h4>
+                    <div class="payment-description">
+                        Effectuer une avance sur les frais scolaires
+                    </div>
+                    
+                    <div class="advance-payment" id="avanceContainer" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="advance_amount">Montant de l'avance (FCFA)</label>
+                                <input type="number" class="form-control" id="advance_amount" name="advance_amount" min="0" placeholder="Entrez le montant">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Section Enseignants -->
+            <div id="teachers-section" class="content-section">
+                <h1 class="dashboard-title"><i class="fas fa-chalkboard-teacher"></i> Gestion des Enseignants</h1>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>24</h3>
+                        <p>Enseignants</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-book-open"></i>
+                        <h3>56</h3>
+                        <p>Cours dispensés</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>12</h3>
+                        <p>Disponibles cette semaine</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-list"></i> Liste des enseignants</h2>
+                        <button class="btn btn-primary"><i class="fas fa-plus"></i> Nouvel enseignant</button>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom & Prénom</th>
+                                <th>Matière principale</th>
+                                <th>Classes</th>
+                                <th>Contact</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Marie Dupont</td>
+                                <td>Mathématiques</td>
+                                <td>Terminale A, Première B</td>
+                                <td>marie@email.com</td>
+                                <td><span class="status paid">Actif</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jean Martin</td>
+                                <td>Physique-Chimie</td>
+                                <td>Terminale A, Terminale B</td>
+                                <td>jean@email.com</td>
+                                <td><span class="status paid">Actif</span></td>
+                                <td>
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+             <!-- Section Gestion des Classes -->
+            <div id="courses-section" class="content-section active">
+                <h1 class="dashboard-title"><i class="fas fa-door-open"></i> Gestion des Classes</h1>
+                
+                <div class="filters-container">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="level-filter">Filtrer par niveau</label>
+                            <select class="filter-control" id="level-filter">
+                                <option value="all">Tous les niveaux</option>
+                                <option value="Maternelle">Maternelle</option>
+                                <option value="Primaire">Primaire</option>
+                                <option value="Collège">Collège</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="search-class">Rechercher une classe</label>
+                            <input type="text" class="filter-control" id="search-class" placeholder="Nom de la classe...">
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <button class="btn btn-primary" id="add-class-btn">
+                                <i class="fas fa-plus"></i> Ajouter une classe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                    <div class="classes-container" id="classes-container">
+                        <!-- Les classes seront chargées dynamiquement ici -->
+                    </div>
+                </div>
+                <!-- Modal pour ajouter une nouvelle classe -->
+<div class="modal" id="addClassModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-plus-circle"></i> Ajouter une nouvelle classe</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="classForm">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="className">Nom de la classe</label>
+                        <input type="text" class="form-control" id="className" placeholder="Ex: 6ème A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="classLevel">Niveau</label>
+                        <select class="form-control" id="classLevel" required>
+                            <option value="">Sélectionnez un niveau</option>
+                            <option value="Maternelle">Maternelle</option>
+                            <option value="Primaire">Primaire</option>
+                            <option value="Collège">Collège</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="classCapacity">Capacité (nombre d'élèves)</label>
+                        <input type="number" class="form-control" id="classCapacity" min="1" max="50" value="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="classTutor">Tuteur</label>
+                        <select class="form-control" id="classTutor">
+                            <option value="">Sélectionnez un tuteur</option>
+                            {% for teacher in teachers %}
+                                <option value="{{ teacher.id }}">{{ teacher.first_name }} {{ teacher.last_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="classDescription">Description (facultatif)</label>
+                    <textarea class="form-control" id="classDescription" rows="3" placeholder="Ajoutez une description pour cette classe..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelAddClass">Annuler</button>
+            <button class="btn btn-primary" id="saveClass">Enregistrer</button>
+        </div>
+    </div>
+</div>
+
+            <!-- Section Pensions -->
+<div id="payments-section" class="content-section">
+    <h1 class="dashboard-title"><i class="fas fa-file-invoice-dollar"></i> Suivi des Pensions</h1>
+    
+    <div class="content-box">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Suivi des paiements</h2>
+            <div>
+                <button class="btn btn-outline" id="apply-filters"><i class="fas fa-filter"></i> Appliquer</button>
+                <button class="btn btn-primary" id="print-payments"><i class="fas fa-print"></i> Imprimer liste</button>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="periode">Période</label>
+                <select class="form-control" id="periode">
+                    <option value="all">Toutes périodes</option>
+                    {% for period in payment_periods %}
+                        <option value="{{ period.id }}">{{ period.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="statut">Statut</label>
+                <select class="form-control" id="statut">
+                    <option value="all">Tous statuts</option>
+                    <option value="paid">Payé</option>
+                    <option value="pending">En attente</option>
+                    <option value="overdue">En retard</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="classe-paiement">Classe</label>
+                <select class="form-control" id="classe-paiement">
+                    <option value="all">Toutes classes</option>
+                    {% for classroom in classrooms %}
+                        <option value="{{ classroom.id }}">{{ classroom.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <div class="loading-indicator" id="loading-payments" style="display: none; text-align: center; padding: 20px;">
+            <i class="fas fa-spinner fa-spin"></i> Chargement des paiements...
+        </div>
+        
+        <div class="no-results" id="no-payments" style="display: none; text-align: center; padding: 20px; color: #666;">
+            <i class="fas fa-search"></i> Aucun paiement trouvé
+        </div>
+        
+        <table id="payments-table">
+            <thead>
+                <tr>
+                    <th>Élève</th>
+                    <th>Classe</th>
+                    <th>Montant dû</th>
+                    <th>Montant payé</th>
+                    <th>Solde</th>
+                    <th>Dernier paiement</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody id="payments-table-body">
+                <!-- Les données seront chargées dynamiquement ici -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+            <!-- Section Rapports -->
+            <div id="reports-section" class="content-section">
+                <h1 class="dashboard-title"><i class="fas fa-chart-bar"></i> Rapports et Statistiques</h1>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>95%</h3>
+                        <p>Taux de réussite</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>97%</h3>
+                        <p>Taux de paiement</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-friends"></i>
+                        <h3>24</h3>
+                        <p>Enseignants</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-book-reader"></i>
+                        <h3>18</h3>
+                        <p>Matières enseignées</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-chart-pie"></i> Statistiques par classe</h2>
+                        <button class="btn btn-primary"><i class="fas fa-download"></i> Exporter PDF</button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px; background: white; padding: 20px; border-radius: 10px;">
+                            <h3 style="color: var(--secondary-color); margin-bottom: 15px;">Répartition par classe</h3>
+                            <canvas id="classChart" height="250"></canvas>
+                        </div>
+                        <div style="flex: 1; min-width: 300px; background: white; padding: 20px; border-radius: 10px;">
+                            <h3 style="color: var(--secondary-color); margin-bottom: 15px;">Taux de paiement</h3>
+                            <canvas id="paymentChart" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Paramètres -->
+            <div id="settings-section" class="content-section">
+                <h1 class="dashboard-title"><i class="fas fa-cog"></i> Paramètres du Système</h1>
+                
+                <div>
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-school"></i> Configuration de l'école</h2>
+                    </div>
+                    
+                    <form action="{% url 'save_school' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="school-name">Nom de l'école</label>
+                                <input type="text" class="form-control" id="school-name" value="Lycée ProTut" name="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="school-address">Adresse</label>
+                                <input type="text" class="form-control" id="school-address" value="123 Rue de l'Éducation, Paris" name="adress">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="school-phone">Téléphone</label>
+                                <input type="text" class="form-control" id="school-phone" value="+33 1 23 45 67 89" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="school-email">Email</label>
+                                <input type="email" class="form-control" id="school-email" value="contact@protut.fr" name="email">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="school-logo">Logo de l'école</label>
+                            <input type="file" class="form-control" id="school-logo" name="logo">
+                        </div>
+                        
+                        <div style="text-align: right; margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer les modifications</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    
+
+            <!-- Autres sections (similaires) -->
+            <!-- ... (le reste des sections avec la même structure) ... -->
+            
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour récupérer le cookie CSRF (déplacée en haut)
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fonction pour charger les classes
+            async function loadClassrooms() {
+                try {
+                    const response = await fetch('/gestion/classrooms/list/');
+                    const classrooms = await response.json();
+                    
+                    const container = document.getElementById('classes-container');
+                    container.innerHTML = '';
+                    
+                    classrooms.forEach(classroom => {
+                        const card = document.createElement('div');
+                        card.className = 'class-card';
+                        card.innerHTML = `
+                            <div class="class-header">
+                                <div class="class-level">${classroom.level}</div>
+                                <div class="class-name">${classroom.name}</div>
+                                <div class="class-tutor">Tuteur: ${classroom.tutor_name || 'Non attribué'}</div>
+                            </div>
+                            <div class="class-details">
+                                <div class="class-info">
+                                    <i class="fas fa-users"></i>
+                                    <span><strong>Capacité:</strong> ${classroom.capacity} élèves</span>
+                                </div>
+                                <div class="class-info">
+                                    <i class="fas fa-user-graduate"></i>
+                                    <span><strong>Élèves inscrits:</strong> ${classroom.student_count}</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-label">
+                                        <span>Taux d'occupation</span>
+                                        <span>${classroom.occupation_rate}%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${classroom.occupation_rate}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="class-actions">
+                                <button class="action-btn"><i class="fas fa-edit"></i> Modifier</button>
+                                <button class="action-btn text-danger"><i class="fas fa-trash"></i> Supprimer</button>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                } catch (error) {
+                    console.error('Erreur de chargement des classes:', error);
+                }
+            }
+    
+            // Fonction pour changer de section
+            function showSection(sectionId) {
+                // Masquer toutes les sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+        
+                // Afficher la section sélectionnée
+                const sectionElement = document.getElementById(sectionId + '-section');
+                if (sectionElement) {
+                    sectionElement.classList.add('active');
+                    sectionElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                // Charger les données de la section si nécessaire
+                if (sectionId === 'payments') {
+                    loadPayments();
+                }
+        
+                // Mettre à jour la navigation active
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                const navItem = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+                if (navItem) navItem.classList.add('active');
+            }
+            
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                });
+            });
+            
+            // Calcul des moyennes
+            document.querySelectorAll('input[type="number"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    const row = this.closest('tr');
+                    const inputs = row.querySelectorAll('input[type="number"]');
+                    let sum = 0, count = 0;
+                    
+                    inputs.forEach(input => {
+                        if(input.value) {
+                            sum += parseFloat(input.value);
+                            count++;
+                        }
+                    });
+                    
+                    if(count > 0) {
+                        const averageCell = row.querySelector('td:nth-child(5)');
+                        if (averageCell) averageCell.textContent = (sum / count).toFixed(2);
+                    }
+                });
+            });
+            
+            // Gestion de la modal
+            const modal = document.getElementById('addClassModal');
+            if (modal) {
+                const addBtn = document.getElementById('add-class-btn');
+                const closeBtn = modal.querySelector('.close-modal');
+                const cancelBtn = document.getElementById('cancelAddClass');
+                const saveBtn = document.getElementById('saveClass');
+                
+                // Ouvrir modal
+                if (addBtn) addBtn.addEventListener('click', () => modal.classList.add('active'));
+                
+                // Fermer modal
+                const closeModal = () => modal.classList.remove('active');
+                if (closeBtn) closeBtn.addEventListener('click', closeModal);
+                if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+                
+                // Enregistrement
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', function() {
+                        const className = document.getElementById('className').value;
+                        const classLevel = document.getElementById('classLevel').value;
+                        const classCapacity = document.getElementById('classCapacity').value;
+                        const classTutor = document.getElementById('classTutor').value;
+                        
+                        if (!className || !classLevel || !classCapacity) {
+                            alert('Veuillez remplir tous les champs obligatoires');
+                            return;
+                        }
+                        
+                        const formData = new FormData();
+                        formData.append('name', className);
+                        formData.append('level', classLevel);
+                        formData.append('capacity', classCapacity);
+                        formData.append('tutor', classTutor);
+                        
+                        // Utilisez le chemin absolu pour éviter les erreurs
+                        fetch(window.location.origin + '/gestion/classroom/create/', {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRFToken': getCookie('csrftoken'),
+                            },
+                            body: formData
+                        })
+                        .then(async response => {
+                            try {
+                                return await response.json();
+                            } catch (error) {
+                                throw new Error('Réponse serveur invalide');
+                            }
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                alert('Classe créée avec succès !');
+                                closeModal();
+                                loadClassrooms();  // Recharger les classes
+                            } else {
+                                alert('Erreur: ' + (data.error || 'Inconnue'));
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Erreur réseau: ' + error.message);
+                        });
+                    });
+                }
+            }
+            
+            // Filtrage des classes
+            const levelFilter = document.getElementById('level-filter');
+            const searchInput = document.getElementById('search-class');
+            
+            function filterClasses() {
+                const levelValue = levelFilter.value;
+                const searchValue = searchInput.value.toLowerCase();
+                
+                document.querySelectorAll('.class-card').forEach(card => {
+                    const level = card.querySelector('.class-level').textContent;
+                    const name = card.querySelector('.class-name').textContent.toLowerCase();
+                    
+                    const levelMatch = levelValue === 'all' || level === levelValue;
+                    const searchMatch = name.includes(searchValue);
+                    
+                    card.style.display = (levelMatch && searchMatch) ? 'block' : 'none';
+                });
+            }
+            
+            if (levelFilter && searchInput) {
+                levelFilter.addEventListener('change', filterClasses);
+                searchInput.addEventListener('input', filterClasses);
+            }
+            
+            // Charger les classes au démarrage
+            loadClassrooms();
+            
+            // Initialisation
+            showSection('dashboard');
+        });
+
+
+        // GESTION DES STATUT DE PAYEMENT
+       // Fonction pour basculer entre les options
+        function toggleOption(optionId) {
+            const option = document.getElementById(optionId);
+            const checkbox = option.querySelector('input[type="checkbox"]');
+            const badge = option.querySelector('.selected-badge');
+            
+            // Inverser l'état de sélection
+            const isSelected = !checkbox.checked;
+            checkbox.checked = isSelected;
+            
+            if (isSelected) {
+                option.classList.add('selected');
+                if (badge) badge.style.display = 'flex';
+            } else {
+                option.classList.remove('selected');
+                if (badge) badge.style.display = 'none';
+            }
+            
+            // Gérer l'affichage des sous-options
+            if (optionId === 'tranches') {
+                document.getElementById('tranchesContainer').style.display = 
+                    isSelected ? 'flex' : 'none';
+            }
+            
+            if (optionId === 'avance') {
+                document.getElementById('avanceContainer').style.display = 
+                    isSelected ? 'block' : 'none';
+            }
+        }
+
+        // Fonction pour gérer les tranches
+        function toggleTranche(trancheId) {
+            const tranche = document.getElementById(trancheId);
+            const checkbox = tranche.querySelector('input[type="checkbox"]');
+            
+            if (checkbox) {
+                checkbox.checked = !checkbox.checked;
+                tranche.classList.toggle('selected', checkbox.checked);
+                
+                // Mettre à jour le champ caché
+                const selectedTranches = [];
+                document.querySelectorAll('#tranchesContainer input[type="checkbox"]:checked').forEach(cb => {
+                    selectedTranches.push(cb.value);
+                });
+                document.getElementById('selected_tranches').value = selectedTranches.join(',');
+            }
+        }
+
+        // Fonction pour valider le formulaire
+        function validateForm() {
+            // Vérifier si des tranches sont sélectionnées sans l'option tranches
+            const tranchesSelected = document.querySelectorAll('#tranchesContainer input[type="checkbox"]:checked').length > 0;
+            const tranchesOption = document.getElementById('tranches').querySelector('input[type="checkbox"]').checked;
+            
+            if (tranchesSelected && !tranchesOption) {
+                alert('Vous avez sélectionné des tranches sans activer l\'option "Tranches"');
+                return false;
+            }
+            
+            // Vérifier si un montant d'avance est saisi sans l'option avance
+            const advanceAmount = document.getElementById('advance_amount').value;
+            const advanceOption = document.getElementById('avance').querySelector('input[type="checkbox"]').checked;
+            
+            if (advanceAmount > 0 && !advanceOption) {
+                alert('Vous avez saisi un montant d\'avance sans activer l\'option "Avance"');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Fonction pour gérer les tranches
+        function toggleTranche(trancheId) {
+            const tranche = document.getElementById(trancheId);
+            const checkbox = tranche.querySelector('input[type="checkbox"]');
+            
+            if (checkbox) {
+                checkbox.checked = !checkbox.checked;
+                tranche.classList.toggle('selected', checkbox.checked);
+            }
+        }
+
+        
+        
+        // Initialiser les options de paiement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ajouter un écouteur d'événement au formulaire
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    if (!validateForm()) {
+                        e.preventDefault();
+                    }
+                });
+            }
+            
+            // Ajouter un écouteur d'événement au bouton de réinitialisation
+            const resetButton = document.querySelector('.btn-outline[type="reset"]');
+            if (resetButton) {
+                resetButton.addEventListener('click', function() {
+                    // Réinitialiser les sélections de paiement
+                    document.querySelectorAll('.payment-option').forEach(option => {
+                        option.classList.remove('selected');
+                        const badge = option.querySelector('.selected-badge');
+                        if (badge) badge.style.display = 'none';
+                        const input = option.querySelector('input[type="checkbox"]');
+                        if (input) input.checked = false;
+                    });
+                    
+                    document.getElementById('tranchesContainer').style.display = 'none';
+                    document.getElementById('avanceContainer').style.display = 'none';
+                    
+                    // Réinitialiser les tranches
+                    document.querySelectorAll('#tranchesContainer .tranche-option').forEach(tranche => {
+                        tranche.classList.remove('selected');
+                        const checkbox = tranche.querySelector('input[type="checkbox"]');
+                        if (checkbox) checkbox.checked = false;
+                    });
+                    
+                    // Réinitialiser le montant de l'avance
+                    document.getElementById('advance_amount').value = '';
+                });
+            }
+        });
+    </script>
+    <script>
+        // Script de gestion des élèves
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuration
+            const studentsPerPage = 10;
+            let currentPage = 1;
+            let totalStudents = 0;
+            let currentFilters = {
+                search: '',
+                classId: 'all'
+            };
+            
+            // Éléments DOM
+            const searchInput = document.getElementById('search-student');
+            const classFilter = document.getElementById('filter-class');
+            const studentsTableBody = document.getElementById('students-table-body');
+            const loadingIndicator = document.getElementById('loading-students');
+            const noResults = document.getElementById('no-results');
+            const pagination = document.getElementById('pagination');
+            const prevPageBtn = document.getElementById('prev-page');
+            const nextPageBtn = document.getElementById('next-page');
+            const pageInfo = document.getElementById('page-info');
+            
+            // Charger les élèves
+            function loadStudents() {
+                loadingIndicator.style.display = 'block';
+                noResults.style.display = 'none';
+                studentsTableBody.innerHTML = '';
+                
+                // Construire l'URL avec les paramètres de filtrage
+                const params = new URLSearchParams({
+                    page: currentPage,
+                    per_page: studentsPerPage,
+                    search: currentFilters.search,
+                    class_id: currentFilters.classId
+                });
+                
+                fetch(`/gestion/api/students/?${params}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        totalStudents = data.total;
+                        renderStudents(data.students);
+                        updatePagination();
+                        loadingIndicator.style.display = 'none';
+                        
+                        if (data.students.length === 0) {
+                            noResults.style.display = 'block';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Erreur lors du chargement des élèves:', error);
+                        loadingIndicator.style.display = 'none';
+                        studentsTableBody.innerHTML = `
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: #dc3545;">
+                                    <i class="fas fa-exclamation-circle"></i> Erreur lors du chargement des données
+                                </td>
+                            </tr>
+                        `;
+                    });
+            }
+            
+            // Afficher les élèves dans le tableau
+            function renderStudents(students) {
+                studentsTableBody.innerHTML = '';
+                
+                students.forEach(student => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${student.id}</td>
+                        <td>${student.first_name} ${student.last_name}</td>
+                        <td>${student.classroom?.name || 'Non assigné'}</td>
+                        <td>${student.date_of_birth ? new Date(student.date_of_birth).toLocaleDateString('fr-FR') : ''}</td>
+                        <td>${student.guardian_phone || ''}</td>
+                        <td>
+                            <button class="action-btn view-student" data-id="${student.id}"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn edit-student" data-id="${student.id}"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete-student" data-id="${student.id}"><i class="fas fa-trash"></i></button>
+                        </td>
+                    `;
+                    studentsTableBody.appendChild(row);
+                });
+                
+                // Ajouter les gestionnaires d'événements pour les boutons d'action
+                document.querySelectorAll('.view-student').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const studentId = this.getAttribute('data-id');
+                        viewStudentDetails(studentId);
+                    });
+                });
+                
+                document.querySelectorAll('.edit-student').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const studentId = this.getAttribute('data-id');
+                        editStudent(studentId);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-student').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const studentId = this.getAttribute('data-id');
+                        confirmDeleteStudent(studentId);
+                    });
+                });
+            }
+            
+            // Mise à jour de la pagination
+            function updatePagination() {
+                if (totalStudents <= studentsPerPage) {
+                    pagination.style.display = 'none';
+                    return;
+                }
+                
+                pagination.style.display = 'flex';
+                const totalPages = Math.ceil(totalStudents / studentsPerPage);
+                pageInfo.textContent = `Page ${currentPage} sur ${totalPages}`;
+                
+                prevPageBtn.disabled = currentPage === 1;
+                nextPageBtn.disabled = currentPage === totalPages;
+            }
+            
+            // Gestionnaires d'événements
+            searchInput.addEventListener('input', function() {
+                currentFilters.search = this.value;
+                currentPage = 1;
+                debounceLoadStudents();
+            });
+            
+            classFilter.addEventListener('change', function() {
+                currentFilters.classId = this.value;
+                currentPage = 1;
+                loadStudents();
+            });
+            
+            prevPageBtn.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    loadStudents();
+                }
+            });
+            
+            nextPageBtn.addEventListener('click', function() {
+                const totalPages = Math.ceil(totalStudents / studentsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    loadStudents();
+                }
+            });
+            
+            // Fonction debounce pour limiter les requêtes pendant la saisie
+            let debounceTimer;
+            function debounceLoadStudents() {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(loadStudents, 500);
+            }
+            
+            // Fonctions pour les actions sur les élèves (à compléter)
+            function viewStudentDetails(studentId) {
+                console.log('Voir détails élève:', studentId);
+                // Implémenter la logique pour afficher les détails
+            }
+            
+            function editStudent(studentId) {
+                console.log('Modifier élève:', studentId);
+                // Implémenter la logique d'édition
+            }
+            
+            function confirmDeleteStudent(studentId) {
+                console.log('Supprimer élève:', studentId);
+                // Implémenter la confirmation de suppression
+            }
+            
+            // Charger les élèves au démarrage
+            loadStudents();
+        });
+    </script>
+    <script>
+        // code JS pour la gestion des pensions
+        // Fonction pour charger les paiements
+        function loadPayments() {
+            const period = document.getElementById('periode').value;
+            const status = document.getElementById('statut').value;
+            const classroom = document.getElementById('classe-paiement').value;
+            
+            const loading = document.getElementById('loading-payments');
+            const noResults = document.getElementById('no-payments');
+            const tableBody = document.getElementById('payments-table-body');
+            
+            loading.style.display = 'block';
+            noResults.style.display = 'none';
+            tableBody.innerHTML = '';
+            
+            // Construire l'URL avec les paramètres
+            const params = new URLSearchParams({
+                period: period,
+                status: status,
+                class_id: classroom
+            });
+            
+            fetch(`/gestion/api/payments/?${params}`)
+                .then(response => response.json())
+                .then(data => {
+                    loading.style.display = 'none';
+                    
+                    if (data.length === 0) {
+                        noResults.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Remplir le tableau
+                    data.forEach(payment => {
+                        const row = document.createElement('tr');
+                        
+                        // Formater les montants
+                        const amountDue = parseFloat(payment.amount_due).toLocaleString('fr-FR') + ' FCFA';
+                        const amountPaid = parseFloat(payment.amount_paid).toLocaleString('fr-FR') + ' FCFA';
+                        const balance = parseFloat(payment.balance).toLocaleString('fr-FR') + ' FCFA';
+                        
+                        row.innerHTML = `
+                            <td>${payment.student_name}</td>
+                            <td>${payment.classroom}</td>
+                            <td>${amountDue}</td>
+                            <td>${amountPaid}</td>
+                            <td>${balance}</td>
+                            <td>${payment.last_payment || '-'}</td>
+                            <td><span class="status ${payment.status_class}">${payment.status_display}</span></td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    loading.style.display = 'none';
+                    console.error('Erreur:', error);
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #dc3545;">
+                                <i class="fas fa-exclamation-circle"></i> Erreur lors du chargement des données
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+
+        // Appliquer les filtres
+        document.getElementById('apply-filters').addEventListener('click', loadPayments);
+
+        // Imprimer le rapport
+        document.getElementById('print-payments').addEventListener('click', function() {
+            const period = document.getElementById('periode').value;
+            const status = document.getElementById('statut').value;
+            const classroom = document.getElementById('classe-paiement').value;
+            
+            window.open(`/gestion/reports/payments/?period=${period}&status=${status}&class_id=${classroom}`, '_blank');
+        });
+
+        // Charger les paiements au premier affichage
+        document.addEventListener('DOMContentLoaded', function() {
+            // ... autres initialisations ...
+            
+            if (window.location.hash === '#payments-section') {
+                loadPayments();
+            }
+        });
+    </script>
+    <script>
+        // Charger les paiements lorsqu'on affiche la section
+        function showSection(sectionId) {
+            // ... code existant ...
+    
+            // Charger les données de la section si nécessaire
+            if (sectionId === 'payments') {
+                loadPayments();
+            }
+        }
+    
+        // Fonction pour charger les paiements
+        function loadPayments() {
+            const period = document.getElementById('periode').value;
+            const status = document.getElementById('statut').value;
+            const classroom = document.getElementById('classe-paiement').value;
+            
+            const loading = document.getElementById('loading-payments');
+            const noResults = document.getElementById('no-payments');
+            const tableBody = document.getElementById('payments-table-body');
+            
+            loading.style.display = 'block';
+            noResults.style.display = 'none';
+            tableBody.innerHTML = '';
+            
+            // Construire l'URL avec les paramètres
+            const params = new URLSearchParams({
+                period: period,
+                status: status,
+                class_id: classroom
+            });
+            
+            fetch(`/gestion/api/payments/?${params}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erreur réseau');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    loading.style.display = 'none';
+                    
+                    if (data.length === 0) {
+                        noResults.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Remplir le tableau
+                    data.forEach(payment => {
+                        const row = document.createElement('tr');
+                        
+                        // Formater les montants
+                        const amountDue = parseFloat(payment.amount_due).toLocaleString('fr-FR') + ' FCFA';
+                        const amountPaid = parseFloat(payment.amount_paid).toLocaleString('fr-FR') + ' FCFA';
+                        const balance = parseFloat(payment.balance).toLocaleString('fr-FR') + ' FCFA';
+                        
+                        row.innerHTML = `
+                            <td>${payment.student_name}</td>
+                            <td>${payment.classroom}</td>
+                            <td>${amountDue}</td>
+                            <td>${amountPaid}</td>
+                            <td>${balance}</td>
+                            <td>${payment.last_payment || '-'}</td>
+                            <td><span class="status ${payment.status_class}">${payment.status_display}</span></td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    loading.style.display = 'none';
+                    console.error('Erreur:', error);
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #dc3545;">
+                                <i class="fas fa-exclamation-circle"></i> Erreur lors du chargement des données
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+    
+        // Appliquer les filtres
+        document.getElementById('apply-filters').addEventListener('click', loadPayments);
+    
+        // Imprimer le rapport
+        document.getElementById('print-payments').addEventListener('click', function() {
+            const period = document.getElementById('periode').value;
+            const status = document.getElementById('statut').value;
+            const classroom = document.getElementById('classe-paiement').value;
+            
+            window.open(`/gestion/reports/payments/?period=${period}&status=${status}&class_id=${classroom}`, '_blank');
+        });
+    
+        // Charger les paiements au premier affichage
+        document.addEventListener('DOMContentLoaded', function() {
+            // Si nous sommes déjà sur la section des pensions
+            if (document.getElementById('payments-section').classList.contains('active')) {
+                loadPayments();
+            }
+        });
+    </script>
+</body>
+</html>

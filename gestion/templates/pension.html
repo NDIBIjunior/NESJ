@@ -1,0 +1,370 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NES-J</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pension.css' %}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">NES<span>-J</span></div>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span></span><a href="{% url 'dashboard' %}">Tableau de bord</a></span> 
+            </div>
+            <div class="nav-item" data-section="students">
+                <i class="fas fa-user-graduate"></i>
+                <span></span><a href="{% url 'eleves' %}">Élèves</a></span>
+            </div>
+            <div class="nav-item" data-section="registrations">
+                <i class="fas fa-file-signature"></i>
+                <span></span><a href="{% url 'inscription' %}">Inscriptions</a></span>
+            </div>
+            <div class="nav-item" data-section="encaissement">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'encaissement' %}">Encaissement</a></span>
+            </div>
+            <div class="nav-item" data-section="teachers">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Enseignants</span>
+            </div>
+            <div class="nav-item" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span><a href="{% url 'gestion_classes' %}">Gestion de Classes</a></span>
+            </div>
+            <div class="nav-item" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span><a href="{% url 'notes' %}">Notes</a></span>
+            </div>
+            <div class="nav-item active" data-section="payments">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span><a href="{% url 'suivi_paiements' %}">Suivi des pensions</a></span>
+            </div>
+            <div class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </div>
+            <div class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <!-- Section Pensions -->
+            <div id="pensions-section" class="content-section active">
+                <h1 class="dashboard-title"><i class="fas fa-file-invoice-dollar"></i> Gestion des Pensions Scolaires</h1>
+                
+                <!-- Statistiques -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3 id="total-students">0</h3>
+                        <p>Élèves suivis</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="paid-students">0</h3>
+                        <p>Pensions payées</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3 id="unpaid-students">0</h3>
+                        <p>Pensions impayées</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3 id="total-amount">0 FCFA</h3>
+                        <p>Montant total dû</p>
+                    </div>
+                </div>
+
+                <!-- Filtres et Actions -->
+                <div class="content-box">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-filter"></i> Filtres</h2>
+                        <div>
+                            <button class="btn btn-outline" id="print-overview">
+                                <i class="fas fa-print"></i> Imprimer l'aperçu
+                            </button>
+                            <button class="btn btn-primary" id="new-payment-btn">
+                                <i class="fas fa-plus"></i> Nouveau paiement
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="filter-class">Classe</label>
+                            <select class="form-control" id="filter-class">
+                                <option value="all">Toutes les classes</option>
+                                {% for classroom in classrooms %}
+                                <option value="{{ classroom.id }}">{{ classroom.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-tranche">Tranche</label>
+                            <select class="form-control" id="filter-tranche">
+                                <option value="all">Toutes les classes</option>
+                                {% for tranche in tranches %}
+                                <option value="{{ tranche.id }}">{{ tranche.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-status">Statut de paiement</label>
+                            <select class="form-control" id="filter-status">
+                                <option value="all">Tous</option>
+                                <option value="paid">Complètement payé</option>
+                                <option value="partial">Partiellement payé</option>
+                                <option value="unpaid">Non payé</option>
+                                <option value="overdue">En retard</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="search-student">Rechercher un élève</label>
+                            <input type="text" class="form-control" id="search-student" placeholder="Nom, prénom ou matricule...">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Liste des élèves avec pensions -->
+                <div class="content-box">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-list"></i> État des pensions</h2>
+                        <button class="btn btn-outline" id="export-pensions">
+                            <i class="fas fa-file-export"></i> Exporter en Excel
+                        </button>
+                    </div>
+                    
+                    <div class="loading-indicator" id="loading-pensions" style="display: none; text-align: center; padding: 20px;">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement des données de pension...
+                    </div>
+                    
+                    <div class="no-results" id="no-pension-results" style="display: none; text-align: center; padding: 20px; color: #666;">
+                        <i class="fas fa-search"></i> Aucun élève trouvé avec ces critères
+                    </div>
+                    
+                    <table class="pensions-table">
+                        <thead>
+                            <tr>
+                                <th>Matricule</th>
+                                <th>Nom & Prénom</th>
+                                <th>Classe</th>
+                                <th>Montant total</th>
+                                <th>Montant payé</th>
+                                <th>Solde</th>
+                                <th>Statut</th>
+                                <th>Dernier paiement</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pensions-table-body">
+                            <!-- Les données seront chargées dynamiquement ici -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="pagination" id="pagination" style="margin-top: 20px; display: none;">
+                        <button id="prev-page" class="btn btn-outline"><i class="fas fa-chevron-left"></i> Précédent</button>
+                        <span id="page-info" style="margin: 0 15px;"></span>
+                        <button id="next-page" class="btn btn-outline">Suivant <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Éléments DOM
+            const filterClass = document.getElementById('filter-class');
+            const filterTranche = document.getElementById('filter-tranche');
+            const filterStatus = document.getElementById('filter-status');
+            const searchStudent = document.getElementById('search-student');
+            const tableBody = document.getElementById('pensions-table-body');
+            const loadingIndicator = document.getElementById('loading-pensions');
+            const noResults = document.getElementById('no-pension-results');
+            const pagination = document.getElementById('pagination');
+            const pageInfo = document.getElementById('page-info');
+            const prevPageBtn = document.getElementById('prev-page');
+            const nextPageBtn = document.getElementById('next-page');
+            
+            // Variables d'état
+            let currentPage = 1;
+            const perPage = 10;
+            
+            // Charger les statistiques
+            function loadStats() {
+                fetch(`/gestion/api/payment-stats/?class_id=${filterClass.value}&status=${filterStatus.value}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('total-students').textContent = data.total_students;
+                        document.getElementById('paid-students').textContent = data.paid_students;
+                        document.getElementById('unpaid-students').textContent = data.unpaid_students;
+                        document.getElementById('total-amount').textContent = data.total_amount.toFixed(2) + ' FCFA';
+                    });
+            }
+            
+            // Charger les données du tableau
+            function loadTableData(page = 1) {
+                currentPage = page;
+                loadingIndicator.style.display = 'block';
+                noResults.style.display = 'none';
+                tableBody.innerHTML = '';
+                
+                fetch(`/gestion/api/student-payment-summary/?page=${page}&per_page=${perPage}&class_id=${filterClass.value}&status=${filterStatus.value}&tranche=${filterTranche.value}&search=${searchStudent.value}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        loadingIndicator.style.display = 'none';
+                        
+                        if (data.students.length === 0) {
+                            noResults.style.display = 'block';
+                            pagination.style.display = 'none';
+                        } else {
+                            data.students.forEach(student => {
+                                const row = document.createElement('tr');
+                                
+                                // Déterminer la classe CSS pour le statut
+                                let statusClass = '';
+                                let statusText = '';
+                                switch(student.status) {
+                                    case 'paid':
+                                        statusClass = 'paid';
+                                        statusText = 'Complètement payé';
+                                        break;
+                                    case 'unpaid':
+                                        statusClass = 'unpaid';
+                                        statusText = 'Non payé';
+                                        break;
+                                    default:
+                                        statusClass = 'partial';
+                                        statusText = 'Partiellement payé';
+                                }
+                                
+                                row.innerHTML = `
+                                    <td>${student.matricule}</td>
+                                    <td>${student.full_name}</td>
+                                    <td>${student.classroom}</td>
+                                    <td>${student.total_due.toFixed(2)} FCFA</td>
+                                    <td>${student.total_paid.toFixed(2)} FCFA</td>
+                                    <td>${Math.abs(student.balance).toFixed(2)} FCFA</td>
+                                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                                    <td>${student.last_payment}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline view-details" data-id="${student.id}">
+                                            <i class="fas fa-eye"></i> Détails
+                                        </button>
+                                    </td>
+                                `;
+                                tableBody.appendChild(row);
+                            });
+                            
+                            // Mettre à jour la pagination
+                            pageInfo.textContent = `Page ${data.page} sur ${data.num_pages}`;
+                            pagination.style.display = 'flex';
+                            prevPageBtn.disabled = (data.page === 1);
+                            nextPageBtn.disabled = (data.page === data.num_pages);
+                        }
+                    });
+            }
+            
+            // Gestion des événements
+            filterClass.addEventListener('change', () => {
+                loadStats();
+                loadTableData();
+            });
+
+            filterTranche.addEventListener('change', () => {
+                loadStats();
+                loadTableData();
+            });
+            
+            filterStatus.addEventListener('change', () => {
+                loadStats();
+                loadTableData();
+            });
+            
+            searchStudent.addEventListener('input', () => {
+                loadTableData();
+            });
+            
+            prevPageBtn.addEventListener('click', () => {
+                if (currentPage > 1) loadTableData(currentPage - 1);
+            });
+            
+            nextPageBtn.addEventListener('click', () => {
+                loadTableData(currentPage + 1);
+            });
+            
+            // Charger les données initiales
+            loadStats();
+            loadTableData();
+        });
+    </script>
+    <script>
+        // Impression : imprime la section “pensions-section”
+        document.getElementById('print-overview').addEventListener('click', () => {
+          const section = document.getElementById('pensions-section').cloneNode(true);
+          // on retire les boutons d'action pour une impression clean
+          section.querySelectorAll('button').forEach(b => b.remove());
+          const w = window.open('', '_blank');
+          w.document.write('<html><head><title>Impression - Pensions</title>');
+          w.document.write('<style>body{font-family:sans-serif} table{width:100%;border-collapse:collapse} th,td{border:1px solid #ccc;padding:6px} .status-badge{padding:2px 6px;border-radius:4px}</style>');
+          w.document.write('</head><body>');
+          w.document.write(section.innerHTML);
+          w.document.write('</body></html>');
+          w.document.close();
+          w.focus();
+          w.print();
+          w.close();
+        });
+      
+        // Export Excel : exporte les lignes actuellement affichées
+        document.getElementById('export-pensions').addEventListener('click', () => {
+          const rows = [];
+          const headers = ["Matricule","Nom & Prénom","Classe","Montant total","Montant payé","Solde","Statut","Dernier paiement"];
+          rows.push(headers);
+      
+          document.querySelectorAll('#pensions-table-body tr').forEach(tr => {
+            const tds = tr.querySelectorAll('td');
+            rows.push([
+              tds[0].innerText,
+              tds[1].innerText,
+              tds[2].innerText,
+              tds[3].innerText.replace(' FCFA',''),
+              tds[4].innerText.replace(' FCFA',''),
+              tds[5].innerText.replace(' FCFA',''),
+              tds[6].innerText,
+              tds[7].innerText
+            ]);
+          });
+      
+          const ws = XLSX.utils.aoa_to_sheet(rows);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Pensions");
+          XLSX.writeFile(wb, "pensions.xlsx");
+        });
+      </script>
+      
+</body>
+</html>

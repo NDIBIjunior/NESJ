@@ -1,0 +1,64 @@
+<!-- templates/reports/payment_report.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport de Pensions</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .paid { background-color: rgba(40, 167, 69, 0.15); color: #28a745; }
+        .pending { background-color: rgba(255, 193, 7, 0.15); color: #ffc107; }
+        .overdue { background-color: rgba(220, 53, 69, 0.15); color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Rapport de Pensions</h1>
+        <p>
+            {% if period %}Période: {{ period.name }}{% endif %}
+            {% if status %} | Statut: {{ status }}{% endif %}
+            {% if classroom %} | Classe: {{ classroom.name }}{% endif %}
+        </p>
+        <p>Date du rapport: {% now "d/m/Y H:i" %}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Élève</th>
+                <th>Classe</th>
+                <th>Montant dû</th>
+                <th>Montant payé</th>
+                <th>Solde</th>
+                <th>Dernier paiement</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payment in payments %}
+            <tr>
+                <td>{{ payment.student.first_name }} {{ payment.student.last_name }}</td>
+                <td>{{ payment.student.classroom.name }}</td>
+                <td>{{ payment.amount_due|floatformat:0 }} FCFA</td>
+                <td>{{ payment.amount_paid|floatformat:0 }} FCFA</td>
+                <td>{{ payment.balance|floatformat:0 }} FCFA</td>
+                <td>
+                    {% if payment.payment_date %}
+                        {{ payment.payment_date|date:"d/m/Y" }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td class="{{ payment.get_status_display_class }}">
+                    {{ payment.get_status_display }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

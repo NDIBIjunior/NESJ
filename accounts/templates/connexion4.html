@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NES-J | Connexion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4da6ff;
+            --secondary-color: #003366;
+            --accent-color: #e6f2ff;
+            --light-color: #f8f9fa;
+            --dark-color: #1a1a1a;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, var(--secondary-color) 0%, #001a33 50%, #000011 100%);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Étoiles animées pour l'ambiance cosmique */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Loader principal - Design apaisant et professionnel */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, var(--secondary-color) 0%, #000011 80%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .loader-container.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+        }
+
+        /* Logo holographique apaisant */
+        .logo-hologram {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-color), #00ccff, var(--accent-color));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(77, 166, 255, 0.5);
+            animation: hologram 4s ease-in-out infinite, gradientShift 5s ease-in-out infinite;
+            margin-bottom: 40px;
+        }
+
+        @keyframes hologram {
+            0%, 100% { transform: translateY(0px); filter: hue-rotate(0deg); }
+            25% { transform: translateY(-10px); filter: hue-rotate(45deg); }
+            50% { transform: translateY(0px); filter: hue-rotate(90deg); }
+            75% { transform: translateY(10px); filter: hue-rotate(135deg); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Orbites apaisantes */
+        .orbital-ring {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 30px auto;
+        }
+
+        .particle-orbit {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            animation: orbit 6s linear infinite;
+        }
+
+        .particle-orbit:nth-child(1) {
+            border-top-color: rgba(77, 166, 255, 0.5);
+            animation-duration: 4s;
+        }
+
+        .particle-orbit:nth-child(2) {
+            border-right-color: rgba(0, 204, 255, 0.4);
+            animation-duration: 5s;
+            animation-direction: reverse;
+            transform: scale(0.8);
+        }
+
+        .particle-orbit:nth-child(3) {
+            border-bottom-color: rgba(77, 166, 255, 0.3);
+            animation-duration: 6s;
+            transform: scale(0.6);
+        }
+
+        .orbital-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, var(--primary-color), transparent);
+            border-radius: 50%;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Texte de chargement professionnel */
+        .loading-info {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .loading-title {
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Barre de progression élégante */
+        .progress-container {
+            width: 380px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), #00ccff);
+            border-radius: 10px;
+            width: 0%;
+            animation: loadProgress 5s ease-in-out forwards;
+            position: relative;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            20% { width: 25%; }
+            40% { width: 50%; }
+            60% { width: 75%; }
+            80% { width: 90%; }
+            100% { width: 100%; }
+        }
+
+        /* Page de connexion - Design professionnel et apaisant */
+        .login-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .login-container.visible {
+            opacity: 1;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            width: 460px;
+            max-width: 90vw;
+            transform: translateY(80px);
+            animation: slideUp 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-logo {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-color), #00ccff, white);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 25px rgba(77, 166, 255, 0.4);
+            animation: logoFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .login-subtitle {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Formulaire de connexion professionnel */
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 16px 16px 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.07);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(77, 166, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+            transition: opacity 0.3s ease;
+        }
+
+        .form-control:focus::placeholder {
+            opacity: 0.5;
+        }
+
+        /* Options du formulaire */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember-me input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-color);
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .forgot-password::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .forgot-password:hover::after {
+            width: 100%;
+        }
+
+        /* Bouton de connexion élégant */
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--primary-color), #2b8fd8);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(77, 166, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(77, 166, 255, 0.35);
+            background: linear-gradient(45deg, #2b8fd8, var(--primary-color));
+        }
+
+        .btn-login:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-login i {
+            margin-right: 10px;
+        }
+
+        /* Pied de page */
+        .login-footer {
+            text-align: center;
+            margin-top: 35px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Animations d'entrée séquentielles */
+        .animate-sequence {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUpSequence 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .animate-sequence:nth-child(1) { animation-delay: 0.2s; }
+        .animate-sequence:nth-child(2) { animation-delay: 0.4s; }
+        .animate-sequence:nth-child(3) { animation-delay: 0.6s; }
+        .animate-sequence:nth-child(4) { animation-delay: 0.8s; }
+        .animate-sequence:nth-child(5) { animation-delay: 1s; }
+
+        @keyframes fadeInUpSequence {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 35px 25px;
+                margin: 20px;
+            }
+            
+            .logo-hologram {
+                font-size: 4rem;
+            }
+            
+            .login-logo {
+                font-size: 2.8rem;
+            }
+            
+            .progress-container {
+                width: 300px;
+            }
+            
+            .orbital-ring {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Étoiles animées pour l'ambiance cosmique apaisante -->
+    <div class="stars"></div>
+
+    <!-- Loader principal - Design apaisant et professionnel -->
+    <div class="loader-container" id="loader">
+        <div class="logo-hologram">NES-J</div>
+        
+        <div class="orbital-ring">
+            <div class="particle-orbit">
+                <div class="orbital-particle"></div>
+            </div>
+            <div class="particle-orbit">
+                <div class="orbital-particle"></div>
+            </div>
+            <div class="particle-orbit">
+                <div class="orbital-particle"></div>
+            </div>
+        </div>
+        
+        <div class="loading-info">
+            <div class="loading-title" id="loadingTitle">Initialisation du système</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page de connexion - Design professionnel et apaisant -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <div class="login-header animate-sequence">
+                <div class="login-logo">NES-J</div>
+                <div class="login-subtitle">
+                    <i class="fas fa-graduation-cap"></i>
+                    Système de Gestion Scolaire
+                </div>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group animate-sequence">
+                    <i class="form-icon fas fa-user"></i>
+                    <input type="text" class="form-control" placeholder="Nom d'utilisateur" required>
+                </div>
+
+                <div class="form-group animate-sequence">
+                    <i class="form-icon fas fa-lock"></i>
+                    <input type="password" class="form-control" placeholder="Mot de passe" required>
+                </div>
+
+                <div class="form-options animate-sequence">
+                    <label class="remember-me">
+                        <input type="checkbox">
+                        Se souvenir de moi
+                    </label>
+                    <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                </div>
+
+                <button type="submit" class="btn-login animate-sequence">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Connexion
+                </button>
+            </form>
+
+            <div class="login-footer animate-sequence">
+                <p>&copy; 2024 NES-J - Tous droits réservés</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Création des étoiles animées
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            const starCount = 150;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 2 + 1;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 4;
+                const duration = Math.random() * 3 + 2;
+
+                star.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${left}%;
+                    top: ${top}%;
+                    animation-delay: ${delay}s;
+                    animation-duration: ${duration}s;
+                `;
+
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Messages de chargement professionnels
+        const loadingMessages = [
+            "Initialisation du système...",
+            "Chargement des modules...",
+            "Connexion à la base de données...",
+            "Vérification des permissions...",
+            "Préparation de l'interface...",
+            "Système prêt"
+        ];
+
+        let messageIndex = 0;
+        const loadingTitleEl = document.getElementById('loadingTitle');
+
+        function updateLoadingMessage() {
+            if (messageIndex < loadingMessages.length) {
+                loadingTitleEl.textContent = loadingMessages[messageIndex];
+                messageIndex++;
+                setTimeout(updateLoadingMessage, 800);
+            }
+        }
+
+        // Simulation du chargement
+        function simulateLoading() {
+            // Animation de la barre de progression
+            const progressBar = document.getElementById('progressBar');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // Transition vers la page de connexion
+                    const loader = document.getElementById('loader');
+                    const loginContainer = document.getElementById('loginContainer');
+                    
+                    loader.classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        loginContainer.classList.add('visible');
+                    }, 500);
+                }
+                progressBar.style.width = progress + '%';
+            }, 300);
+        }
+
+        // Gestion du formulaire de connexion
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const button = this.querySelector('.btn-login');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connexion...';
+            button.disabled = true;
+            
+            // Simulation de la connexion
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Connexion réussie';
+                button.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
+                
+                setTimeout(() => {
+                    alert('Connexion réussie ! Redirection vers le tableau de bord...');
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.background = 'linear-gradient(45deg, var(--primary-color), #2b8fd8)';
+                }, 1000);
+            }, 2000);
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            updateLoadingMessage();
+            simulateLoading();
+        });
+    </script>
+</body>
+</html>
